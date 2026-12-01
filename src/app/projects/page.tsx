@@ -53,7 +53,8 @@ export default function Projects() {
                   src={p.image}
                   alt={p.titre}
                   fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
                 />
 
                 <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
@@ -137,6 +138,17 @@ export default function Projects() {
                     controls
                     className="w-full h-full"
                   />
+                ) : selectedProject.lien === selectedProject.image ||
+                  selectedProject.lien === "#" ? (
+                  <div className="relative w-full h-full">
+                    <Image
+                      src={selectedProject.image}
+                      alt={selectedProject.titre}
+                      fill
+                      sizes="(max-width: 1152px) 100vw, 1152px"
+                      className="object-contain p-4"
+                    />
+                  </div>
                 ) : (
                   <iframe
                     src={selectedProject.lien}
